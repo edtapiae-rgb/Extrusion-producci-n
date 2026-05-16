@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hoja de ajustes</title>
+    
+    <!-- Configuración para que actúe como App Nativa en iPhone/iPad -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ajustes">
+    
+    <style>
+        :root {
+            --bg-color: #f2f2f7;
+            --card-bg: #ffffff;
+            --primary: #007aff;
+            --text-color: #000000;
+            --gray-text: #8e8e93;
+            --border-color: #e5e5ea;
+            --danger: #ff3b30;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 40px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .header {
+            background-color: var(--card-bg);
+            padding: 20px 16px 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 13px;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            margin: 18px 16px 6px 16px;
+            font-weight: 500;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 16px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 44px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 4px 0;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        label {
+            font-size: 17px;
+        }
+
+        /* Segmentados estilo iOS */
+        .segmented {
+            display: flex;
+            background-color: #e3e3e9;
+            border-radius: 8px;
+            padding: 2px;
+            min-width: 180px;
+        }
+
+        .segmented button {
+            flex: 1;
+            border: none;
+            background: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .segmented button.active {
+            background-color: #ffffff;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.12);
+        }
+
+        /* Cuadrícula Diámetro */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+            gap: 8px;
+            padding: 12px 0;
+        }
+
+        .grid button {
+            background-color: #e3e3e9;
+            border: none;
+            padding: 10px 0;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 8px;
+            color: var(--text-color);
+        }
+
+        .grid button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        input[type="text"], input[type="number"] {
+            border: none;
+            outline: none;
+            font-size: 17px;
+            text-align: right;
+            width: 60%;
+            padding: 6px 0;
+            background: transparent;
+        }
+
+        .btn-add {
+            color: var(--primary);
+            background: none;
+            border: none;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-del {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 17px;
+            cursor: pointer;
+            padding-left: 10px;
+        }
+
+        .btn-submit {
+            display: block;
+            width: calc(100% - 32px);
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 0;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 30px auto;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Hoja de ajustes</h1>
+    </div>
+
+    <form id="ajustesForm" onsubmit="generarExcel(event)">
+        
+        <!-- SECCIÓN INICIAL -->
+        <div class="section-title">Linea</div>
+        <div class="card">
+            <div class="row">
+                <label>LINEA</label>
+                <div class="segmented" id="segLinea">
+                    <button type="button" onclick="setSegmented('Linea', 'LH1')" class="active">LH1</button>
+                    <button type="button" onclick="setSegmented('Linea', 'LH2')">LH2</button>
+                    <button type="button" onclick="setSegmented('Linea', 'LH3')">LH3</button>
+                    <button type="button" onclick="setSegmented('Linea', 'CLT4')">CLT4</button>
+                    <button type="button" onclick="setSegmented('Linea', 'CLT5')">CLT5</button>
+                    <button type="button" onclick="setSegmented('Linea', 'CLA6')">CLA6</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Perfil</div>
+        <div class="card">
+            <div class="row">
+                <label>PERFIL</label>
+                <div class="segmented" id="segPerfil">
+                    <button type="button" onclick="setSegmented('Perfil', 'CA')" class="active">CA</button>
+                    <button type="button" onclick="setSegmented('Perfil', 'RO')">RO</button>
+                    <button type="button" onclick="setSegmented('Perfil', 'HE')">HE</button>
+                    <button type="button" onclick="setSegmented('Perfil', 'ON')">ON</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Diámetro</div>
+        <div class="card">
+            <div class="grid" id="gridDiametro">
+                <!-- Se genera dinámicamente con JS -->
+            </div>
+        </div>
+
+        <div class="section-title">Cuantos Hilos</div>
+        <div class="card">
+            <div class="row">
+                <label>CUANTOS HILOS</label>
+                <div class="segmented" id="segHilos">
+                    <button type="button" onclick="setSegmented('Hilos', '1')" class="active">1</button>
+                    <button type="button" onclick="setSegmented('Hilos', '2')">2</button>
+                    <button type="button" onclick="setSegmented('Hilos', '4')">4</button>
+                    <button type="button" onclick="setSegmented('Hilos', '6')">6</button>
+                    <button type="button" onclick="setSegmented('Hilos', '8')">8</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COEX -->
+        <div class="section-title">Coex</div>
+        <div class="card">
+            <div class="row">
+                <label>¿Tiene COEX?</label>
+                <div class="segmented" id="segCoex">
+                    <button type="button" onclick="toggleCoex('Sí')">Sí</button>
+                    <button type="button" onclick="toggleCoex('No')" class="active">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="panelCoex" class="hidden">
+            <div class="section-title">Opciones COEX</div>
+            <div class="card">
+                <div class="row"><label>Velocidad COEX:</label><input type="number" id="vCoex" placeholder="0 - 10000"></div>
+                <div class="row"><label>Zona 1:</label><input type="number" id="cxZ1" placeholder="°C"></div>
+                <div class="row"><label>Zona 2:</label><input type="number" id="cxZ2" placeholder="°C"></div>
+                <div class="row"><label>Zona 3:</label><input type="number" id="cxZ3" placeholder="°C"></div>
+                <div class="row"><label>Zona 4:</label><input type="number" id="cxZ4" placeholder="°C"></div>
+                <div class="row"><label>Zona A:</label><input type="number" id="cxZA" placeholder="°C"></div>
+                <div class="row"><label>Zona B:</label><input type="number" id="cxZB" placeholder="°C"></div>
+            </div>
+        </div>
+
+        <!-- EXTRUSORA 1 -->
+        <div class="section-title">Extrusora 1</div>
+        <div class="card">
+            <div class="row"><label>Velocidad Extrusora 1:</label><input type="number" id="vExt1" placeholder="RPM"></div>
+            <div class="row"><label>Porcentaje Carpo 1:</label><input type="number" step="0.01" id="cExt1" placeholder="0 - 15"></div>
+            <div class="row"><label>Zona 1:</label><input type="number" id="e1z1" placeholder="°C"></div>
+            <div class="row"><label>Zona 2:</label><input type="number" id="e1z2" placeholder="°C"></div>
+            <div class="row"><label>Zona 3:</label><input type="number" id="e1z3" placeholder="°C"></div>
+            <div class="row"><label>Zona 4:</label><input type="number" id="e1z4" placeholder="°C"></div>
+            <div class="row"><label>Zona A:</label><input type="number" id="e1za" placeholder="°C"></div>
+            <div class="row"><label>Zona B:</label><input type="number" id="e1zb" placeholder="°C"></div>
+            <div class="row"><label>Zona C:</label><input type="number" id="e1zc" placeholder="°C"></div>
+        </div>
+
+        <!-- EXTRUSORA 2 -->
+        <div class="section-title">Agregar otra extrusora</div>
+        <div class="card">
+            <div class="row">
+                <label>¿Agregar otra extrusora?</label>
+                <div class="segmented" id="segExt2">
+                    <button type="button" onclick="toggleExt2('Sí')">Sí</button>
+                    <button type="button" onclick="toggleExt2('No')" class="active">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="panelExt2" class="hidden">
+            <div class="section-title">Extrusora 2</div>
+            <div class="card">
+                <div class="row"><label>Velocidad Extrusora 2:</label><input type="number" id="vExt2" placeholder="RPM"></div>
+                <div class="row"><label>Porcentaje Carpo 2:</label><input type="number" step="0.01" id="cExt2" placeholder="0 - 15"></div>
+                <div class="row"><label>Zona 1:</label><input type="number" id="e2z1" placeholder="°C"></div>
+                <div class="row"><label>Zona 2:</label><input type="number" id="e2z2" placeholder="°C"></div>
+                <div class="row"><label>Zona 3:</label><input type="number" id="e2z3" placeholder="°C"></div>
+                <div class="row"><label>Zona 4:</label><input type="number" id="e2z4" placeholder="°C"></div>
+                <div class="row"><label>Zona A:</label><input type="number" id="e2za" placeholder="°C"></div>
+                <div class="row"><label>Zona B:</label><input type="number" id="e2zb" placeholder="°C"></div>
+                <div class="row"><label>Zona C:</label><input type="number" id="e2zc" placeholder="°C"></div>
+            </div>
+        </div>
+
+        <!-- CONFIGURACIÓN BANCOS -->
+        <div class="section-title">Configuración de Bancos</div>
+        <div class="card">
+            <div class="row">
+                <label>Distribución</label>
+                <div class="segmented" id="segConfigBancos">
+                    <button type="button" onclick="toggleConfigBancos('Solo un lado')" class="active">Solo un lado</button>
+                    <button type="button" onclick="toggleConfigBancos('Derecho + Izquierdo')">Derecho + Izquierdo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE DERECHO / GENERAL -->
+        <div class="section-title" id="tituloBloqueDer">Control de Bancos</div>
+        <div class="card">
+            <div id="contenedorBancosDer"></div>
+            <button type="button" class="btn-add" onclick="agregarBanco('Der')">＋ Añadir Banco</button>
+            <div class="row"><label id="lblEstDer">Estiraje:</label><input type="number" step="0.01" id="estDer" placeholder="Decimal"></div>
+            <div class="row"><label id="lblRetDer">Retracto:</label><input type="number" id="retDer" placeholder="%"></div>
+        </div>
+
+        <!-- BLOQUE IZQUIERDO -->
+        <div id="panelBancosIzq" class="hidden">
+            <div class="section-title">Banco Izquierdo</div>
+            <div class="card">
+                <div id="contenedorBancosIzq"></div>
+                <button type="button" class="btn-add" onclick="agregarBanco('Izq')">＋ Añadir Banco</button>
+                <div class="row"><label>Estiraje Izquierdo:</label><input type="number" step="0.01" id="estIzq" placeholder="Decimal"></div>
+                <div class="row"><label>Retracto Izquierdo:</label><input type="number" id="retIzq" placeholder="%"></div>
+            </div>
+        </div>
+
+        <!-- HORNOS -->
+        <div class="section-title" id="tituloHornos">Control de Hornos</div>
+        <div class="card">
+            <div class="row"><label id="lblHeT1">Horno Estiraje T1:</label><input type="number" id="heT1Der" placeholder="°C"></div>
+            <div class="row"><label id="lblHeT2">Horno Estiraje T2:</label><input type="number" id="heT2Der" placeholder="°C"></div>
+            <div class="row"><label id="lblHrT1">Horno Retracto T1:</label><input type="number" id="hrT1Der" placeholder="°C"></div>
+            <div class="row"><label id="lblHrT2">Horno Retracto T2:</label><input type="number" id="hrT2Der" placeholder="°C"></div>
+        </div>
+
+        <div id="panelHornosIzq" class="hidden">
+            <div class="section-title">Hornos Izquierdo</div>
+            <div class="card">
+                <div class="row"><label>H. Estiraje T1:</label><input type="number" id="heT1Izq" placeholder="°C"></div>
+                <div class="row"><label>H. Estiraje T2:</label><input type="number" id="heT2Izq" placeholder="°C"></div>
+                <div class="row"><label>H. Retracto T1:</label><input type="number" id="hrT1Izq" placeholder="°C"></div>
+                <div class="row"><label>H. Retracto T2:</label><input type="number" id="hrT2Izq" placeholder="°C"></div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Generar Excel</button>
+    </form>
+
+    <script>
+        // Variables globales de selección
+        let datos = { Linea: 'LH1', Perfil: 'CA', Diametro: '160', Hilos: '1', Coex: 'No', Ext2: 'No', ConfigBancos: 'Solo un lado' };
+        let listaBancosDer = ["", "", ""];
+        let listaBancosIzq = ["", "", ""];
+
+        const opcionesDiametro = ["160", "180", "200", "240", "270", "300", "330", "350", "400", "450"];
+
+        // Inicializar cuadrícula diámetros
+        const gridDom = document.getElementById('gridDiametro');
+        opcionesDiametro.forEach(d => {
+            let btn = document.createElement('button');
+            btn.type = 'button';
+            btn.innerText = d;
+            btn.id = "btnDia_" + d;
+            if(d === '160') btn.className = 'active';
+            btn.onclick = () => {
+                opcionesDiametro.forEach(x => document.getElementById("btnDia_"+x).classList.remove('active'));
+                btn.className = 'active';
+                datos.Diametro = d;
+            };
+            gridDom.appendChild(btn);
+        });
+
+        function setSegmented(campo, valor) {
+            const contenedor = document.getElementById('seg' + campo);
+            Array.from(contenedor.children).forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            datos[campo] = valor;
+        }
+
+        function toggleCoex(val) {
+            setSegmented('Coex', val);
+            document.getElementById('panelCoex').className = (val === 'Sí') ? '' : 'hidden';
+        }
+
+        function toggleExt2(val) {
+            setSegmented('Ext2', val);
+            document.getElementById('panelExt2').className = (val === 'Sí') ? '' : 'hidden';
+        }
+
+        function toggleConfigBancos(val) {
+            setSegmented('ConfigBancos', val);
+            datos.ConfigBancos = val;
+            
+            const esDuplex = (val === 'Derecho + Izquierdo');
+            document.getElementById('panelBancosIzq').className = esDuplex ? '' : 'hidden';
+            document.getElementById('panelHornosIzq').className = esDuplex ? '' : 'hidden';
+            
+            document.getElementById('tituloBloqueDer').innerText = esDuplex ? 'BANCO DERECHO' : 'CONTROL DE BANCOS';
+            document.getElementById('tituloHornos').innerText = esDuplex ? 'HORNOS DERECHO' : 'CONTROL DE HORNOS';
+            document.getElementById('lblEstDer').innerText = esDuplex ? 'Estiraje Derecho:' : 'Estiraje:';
+            document.getElementById('lblRetDer').innerText = esDuplex ? 'Retracto Derecho:' : 'Retracto:';
+            
+            renderBancos('Der');
+            if(esDuplex) renderBancos('Izq');
+        }
+
+        function renderBancos(lado) {
+            const contenedor = document.getElementById('contenedorBancos' + lado);
+            const lista = (lado === 'Der') ? listaBancosDer : listaBancosIzq;
+            contenedor.innerHTML = '';
+
+            lista.forEach((valor, index) => {
+                let row = document.createElement('div');
+                row.className = 'row';
+                
+                let txtEtiqueta = datos.ConfigBancos === 'Derecho + Izquierdo' ? `B. ${lado} ${index+1}:` : `Banco ${index+1}:`;
+                row.innerHTML = `<label>${txtEtiqueta}</label>`;
+                
+                let input = document.createElement('input');
+                input.type = 'number';
+                input.placeholder = 'm/mn';
+                input.value = valor;
+                input.oninput = (e) => { lista[index] = e.target.value; };
+                row.appendChild(input);
+
+                if (index >= 3) {
+                    let btnDel = document.createElement('button');
+                    btnDel.type = 'button';
+                    btnDel.className = 'btn-del';
+                    btnDel.innerHTML = '🗑️';
+                    btnDel.onclick = () => { lista.splice(index, 1); renderBancos(lado); };
+                    row.appendChild(btnDel);
+                }
+                contenedor.appendChild(row);
+            });
+        }
+
+        function agregarBanco(lado) {
+            if(lado === 'Der') listaBancosDer.push(""); else listaBancosIzq.push("");
+            renderBancos(lado);
+        }
+
+        // Ejecución inicial de listas de bancos
+        renderBancos('Der');
+
+        function generarExcel(e) {
+            e.preventDefault();
+            
+            let vCoex = datos.Coex === 'Sí' ? (document.getElementById('vCoex').value || "0") : "N/A";
+            let cx1 = datos.Coex === 'Sí' ? (document.getElementById('cxZ1').value || "0") : "N/A";
+            let cx2 = datos.Coex === 'Sí' ? (document.getElementById('cxZ2').value || "0") : "N/A";
+            let cx3 = datos.Coex === 'Sí' ? (document.getElementById('cxZ3').value || "0") : "N/A";
+            let cx4 = datos.Coex === 'Sí' ? (document.getElementById('cxZ4').value || "0") : "N/A";
+            let cxA = datos.Coex === 'Sí' ? (document.getElementById('cxZA').value || "0") : "N/A";
+            let cxB = datos.Coex === 'Sí' ? (document.getElementById('cxZB').value || "0") : "N/A";
+
+            let ve1 = document.getElementById('vExt1').value || "0";
+            let ce1 = document.getElementById('cExt1').value || "0";
+            let e11 = document.getElementById('e1z1').value || "0";
+            let e12 = document.getElementById('e1z2').value || "0";
+            let e13 = document.getElementById('e1z3').value || "0";
+            let e14 = document.getElementById('e1z4').value || "0";
+            let e1a = document.getElementById('e1za').value || "0";
+            let e1b = document.getElementById('e1zb').value || "0";
+            let e1c = document.getElementById('e1zc').value || "0";
+
+            let ve2 = datos.Ext2 === 'Sí' ? (document.getElementById('vExt2').value || "0") : "N/A";
+            let ce2 = datos.Ext2 === 'Sí' ? (document.getElementById('cExt2').value || "0") : "N/A";
+            let e21 = datos.Ext2 === 'Sí' ? (document.getElementById('e2z1').value || "0") : "N/A";
+            let e22 = datos.Ext2 === 'Sí' ? (document.getElementById('e2z2').value || "0") : "N/A";
+            let e23 = datos.Ext2 === 'Sí' ? (document.getElementById('e2z3').value || "0") : "N/A";
+            let e24 = datos.Ext2 === 'Sí' ? (document.getElementById('e2z4').value || "0") : "N/A";
+            let e2a = datos.Ext2 === 'Sí' ? (document.getElementById('e2za').value || "0") : "N/A";
+            let e2b = datos.Ext2 === 'Sí' ? (document.getElementById('e2zb').value || "0") : "N/A";
+            let e2c = datos.Ext2 === 'Sí' ? (document.getElementById('e2zc').value || "0") : "N/A";
+
+            let encBancos = "", filBancos = "";
+            let pfx = datos.ConfigBancos === 'Derecho + Izquierdo' ? 'Der_' : '';
+            listaBancosDer.forEach((v, i) => { encBancos += `Banco_${pfx}${i+1};`; filBancos += `${v || "0"};`; });
+            
+            if(datos.ConfigBancos === 'Derecho + Izquierdo') {
+                listaBancosIzq.forEach((v, i) => { encBancos += `Banco_Izq_${i+1};`; filBancos += `${v || "0"};`; });
+            }
+
+            let encAsoc = "", filAsoc = "";
+            if(datos.ConfigBancos === 'Derecho + Izquierdo') {
+                encAsoc = "Estiraje_Der;Retracto_Der;Estiraje_Izq;Retracto_Izq;";
+                filAsoc = `${document.getElementById('estDer').value || "0"};${document.getElementById('retDer').value || "0"};${document.getElementById('estIzq').value || "0"};${document.getElementById('retIzq').value || "0"};`;
+            } else {
+                encAsoc = "Estiraje;Retracto;";
+                filAsoc = `${document.getElementById('estDer').value || "0"};${document.getElementById('retDer').value || "0"};`;
+            }
+
+            let encHornos = "", filHornos = "";
+            if(datos.ConfigBancos === 'Derecho + Izquierdo') {
+                encHornos = "H_Estiraje_T1_Der;H_Estiraje_T2_Der;H_Retracto_T1_Der;H_Retracto_T2_Der;H_Estiraje_T1_Izq;H_Estiraje_T2_Izq;H_Retracto_T1_Izq;H_Retracto_T2_Izq\n";
+                filHornos = `${document.getElementById('heT1Der').value || "0"};${document.getElementById('heT2Der').value || "0"};${document.getElementById('hrT1Der').value || "0"};${document.getElementById('hrT2Der').value || "0"};${document.getElementById('heT1Izq').value || "0"};${document.getElementById('heT2Izq').value || "0"};${document.getElementById('hrT1Izq').value || "0"};${document.getElementById('hrT2Izq').value || "0"}\n`;
+            } else {
+                encHornos = "H_Estiraje_T1;H_Estiraje_T2;H_Retracto_T1;H_Retracto_T2\n";
+                filHornos = `${document.getElementById('heT1Der').value || "0"};${document.getElementById('heT2Der').value || "0"};${document.getElementById('hrT1Der').value || "0"};${document.getElementById('hrT2Der').value || "0"}\n`;
+            }
+
+            let csvHeader = "Fecha;Linea;Perfil;Diametro;Cuantos_Hilos;Coex;Velocidad_Coex;Coex_Z1;Coex_Z2;Coex_Z3;Coex_Z4;Coex_ZA;Coex_ZB;Ext1_Vel;Ext1_Carpo;Ext1_Z1;Ext1_Z2;Ext1_Z3;Ext1_Z4;Ext1_ZA;Ext1_ZB;Ext1_ZC;Tiene_Ext2;Ext2_Vel;Ext2_Carpo;Ext2_Z1;Ext2_Z2;Ext2_Z3;Ext2_Z4;Ext2_ZA;Ext2_ZB;Ext2_ZC;Config_Bancos;" + encBancos + encAsoc + encHornos;
+            let csvFila = `${new Date().toLocaleString()};${datos.Linea};${datos.Perfil};${datos.Diametro};${datos.Hilos};${datos.Coex};${vCoex};${cx1};${cx2};${cx3};${cx4};${cxA};${cxB};${ve1};${ce1};${e11};${e12};${e13};${e14};${e1a};${e1b};${e1c};${datos.Ext2};${ve2};${ce2};${e21};${e22};${e23};${e24};${e2a};${e2b};${e2c};${datos.ConfigBancos};` + filBancos + filAsoc + filHornos;
+
+            let blob = new Blob([csvHeader + csvFila], { type: "text/csv;charset=utf-8;" });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `Ajustes_${datos.Linea}_${datos.Perfil}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
